@@ -30,7 +30,7 @@ Chaque fait du papier est formalisé en **Lean 4** sur Mathlib et jugé au noyau
 
 | Fichier | Contenu |
 |---|---|
-| `PAPIER_CONJECTURE_PLATON_PYTHAGORE_V1.pdf` | Le papier, 9 pages, en sa forme portant l'ORCID de l'auteur. MD5 `3f2ec9d93db8db9cd40545fb68d9a86d` |
+| `PAPIER_CONJECTURE_PLATON_PYTHAGORE_V1.pdf` | Le papier, 9 pages, en sa forme portant l'ORCID de l'auteur. MD5 `1c28f7ad40775bde442198e1363a9d4b` |
 | `PlatoPythagorasConjectureProbe_v2.lean` | La pièce de la conjecture : `pythagorean_triple_invariant`, `timaeus_series`, `timaeus_total_sum`, et le théorème `plato_pythagoras_unification_theorem`. MD5 `678c979957bc28974b21887331fff231` |
 | `TimaeusCosmologyProbe_v2.lean` | La pièce du Timée : `same_series`, `other_series`, `timaeus_soul_torsion`, `timaeus_soul_total`, et les théorèmes `timaeus_soul_fibonacci_equivalence` et `timaeus_dual_series_decomposition`. MD5 `4ff0aa9b73ca95c93b3dbbfce7018e57` |
 | `PythagoreanHarmonicsProbe.lean` | La pièce des harmoniques : `octave_ratio` (2/1), `fifth_ratio` (3/2), `fourth_ratio` (4/3), `tetraktys` (1 + 2 + 3 + 4), `harmonic_gauge_sum`, et les théorèmes `pythagorean_harmonics_gauge_equivalence` (29/6) et `gauge_anchor_from_harmonics` (137/12 − (29/6)/2 = 108/12). MD5 `9ec13268ca67ead9abec0fe27730b701` |

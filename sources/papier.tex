@@ -513,39 +513,47 @@ Mathlib, à la révision épinglée
 \hash{a45ae63747140c1b2cbad9d46f518015c047047a} (v4.7.0), en
 trois pièces du corpus QuasiMath. La table relève, pour chaque
 pièce, ses déclarations et le bilan de chacune en la forme
-imprimée lue au rapport gouvernant de la pièce. Les bilans des
-retours des formes v1 y sont lus en leurs termes ; les réparations
-des formes v2 y sont relevées siège par siège. Tout bilan que le
-rapport gouvernant ne reproduit pas est porté en reste nommé à la
-fin de la section, jamais complété.
+imprimée lue au retour de build jugé de la pièce elle-même,
+retrouvé en son siège. Les bilans portés sont ceux de ces retours
+jugés, chacun au trio exact [\lid{propext},
+\lid{Classical.choice}, \lid{Quot.sound}] et sans
+\texttt{sorryAx} ; les bilans des formes v1 et les sièges des
+réparations des formes v2 y sont relevés en matière d'histoire,
+siège par siège.
 
 \subsection*{Pièce 1 : la conjecture}
 
 \lid{PlatoPythagorasConjectureProbe\_v2.lean}, au dossier
 \texttt{quasimath\_codes} de l'atelier : $60$ lignes, $2\,263$
-octets, MD5 \hash{678c979957bc28974b21887331fff231}. Au retour de
-la forme v1, lu au rapport gouvernant, les bilans non contaminés
-sortent au trio exact [\lid{propext}, \lid{Classical.choice},
-\lid{Quot.sound}] ; la réparation v2 tient en un jeton, à la
+octets, MD5 \hash{678c979957bc28974b21887331fff231}. Le retour
+gouvernant est le retour de build jugé de la forme v2, retrouvé
+en son siège : ses quatre bilans y sortent au trio exact
+[\lid{propext}, \lid{Classical.choice}, \lid{Quot.sound}], sans
+\texttt{sorryAx}. La réparation v2 tient en un jeton, à la
 ligne $27$, où la somme bornée prend l'orthographe
-\texttt{in} seule élaborable à la révision épinglée.
+\texttt{in} seule élaborable à la révision épinglée. En matière
+d'histoire, au retour de la forme v1, \lid{timaeus\_total\_sum}
+et le théorème d'unification portaient \texttt{sorryAx} par la
+définition morte qui contaminait ses consommateurs.
 
 \begin{center}
 \small
 \begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
 \toprule
-Déclaration & Bilan relevé au rapport gouvernant \\
+Déclaration & Bilan au retour de la forme jugée \\
 \midrule
 \lid{pythagorean\_triple\_invariant} &
-définition ; trio exact au retour de la v1 \\
+définition ; trio exact au retour de la forme v2 jugée \\
 \lid{timaeus\_series} &
-définition ; trio exact au retour de la v1 \\
+définition ; trio exact au retour de la forme v2 jugée \\
 \lid{timaeus\_total\_sum} &
-définition ; \texttt{sorryAx} au retour de la v1, la définition
-morte contaminant ses consommateurs ; siège de la réparation v2 \\
+définition ; trio exact au retour de la forme v2 jugée ; siège
+de la réparation v2, ligne $27$ ; au retour de la v1,
+\texttt{sorryAx}, la définition morte contaminant ses
+consommateurs \\
 \lid{plato\_pythagoras\_unification\_theorem} &
-théorème ; \texttt{sorryAx} au retour de la v1, par la définition
-morte en amont \\
+théorème ; trio exact au retour de la forme v2 jugée ; au retour
+de la v1, \texttt{sorryAx}, par la définition morte en amont \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -559,32 +567,44 @@ puissance faible à $n = 4$.
 
 \lid{TimaeusCosmologyProbe\_v2.lean}, au même dossier : $69$
 lignes, $2\,632$ octets, MD5
-\hash{4ff0aa9b73ca95c93b3dbbfce7018e57}. La réparation v2 tient en
+\hash{4ff0aa9b73ca95c93b3dbbfce7018e57}. Le retour gouvernant
+est le retour de build jugé de la forme v2, retrouvé en son
+siège : ses six bilans y sortent au trio exact [\lid{propext},
+\lid{Classical.choice}, \lid{Quot.sound}], sans
+\texttt{sorryAx}. La réparation v2 tient en
 trois jetons de la même classe, aux lignes $30$, $45$ et $46$, un
-par somme bornée.
+par somme bornée. En matière d'histoire, au retour de la forme
+v1, trois bilans portaient la contamination des sommes mortes :
+\lid{timaeus\_soul\_total} et
+\lid{timaeus\_soul\_fibonacci\_equivalence} portaient
+\texttt{sorryAx}, et le bilan de
+\lid{timaeus\_dual\_series\_decomposition} était réduit à
+[\lid{sorryAx}].
 
 \begin{center}
 \small
 \begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
 \toprule
-Déclaration & Bilan relevé au rapport gouvernant \\
+Déclaration & Bilan au retour de la forme jugée \\
 \midrule
 \lid{same\_series} &
-définition ; trio exact au retour de la v1 \\
+définition ; trio exact au retour de la forme v2 jugée \\
 \lid{other\_series} &
-définition ; trio exact au retour de la v1 \\
+définition ; trio exact au retour de la forme v2 jugée \\
 \lid{timaeus\_soul\_torsion} &
-définition ; trio exact au retour de la v1 \\
+définition ; trio exact au retour de la forme v2 jugée \\
 \lid{timaeus\_soul\_total} &
-définition ; \texttt{sorryAx} au retour de la v1 ; siège de la
-réparation v2, ligne $30$ \\
+définition ; trio exact au retour de la forme v2 jugée ; siège de
+la réparation v2, ligne $30$ ; au retour de la v1,
+\texttt{sorryAx} \\
 \lid{timaeus\_soul\_fibonacci\_equivalence} &
-théorème ; \texttt{sorryAx} au retour de la v1, par la somme morte
-en amont \\
+théorème ; trio exact au retour de la forme v2 jugée ; au retour
+de la v1, \texttt{sorryAx}, par la somme morte en amont \\
 \lid{timaeus\_dual\_series\_decomposition} &
-théorème ; bilan réduit à [\lid{sorryAx}] au retour de la v1,
-son énoncé portant deux des sommes mortes ; sièges des réparations
-v2, lignes $45$ et $46$ \\
+théorème ; trio exact au retour de la forme v2 jugée ; au retour
+de la v1, bilan réduit à [\lid{sorryAx}], son énoncé portant
+deux des sommes mortes ; sièges des réparations v2, lignes $45$
+et $46$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -597,7 +617,11 @@ F1 DÉMONTRÉ sur ses six fonctions.
 
 \lid{PythagoreanHarmonicsProbe.lean}, au même dossier : $61$
 lignes, $2\,092$ octets, MD5
-\hash{9ec13268ca67ead9abec0fe27730b701}. Le corps de la pièce est
+\hash{9ec13268ca67ead9abec0fe27730b701}. Le retour gouvernant
+est le retour de build jugé de la pièce, jugée à l'oracle le
+2026-12-02 : ses sept bilans y sortent au trio exact
+[\lid{propext}, \lid{Classical.choice}, \lid{Quot.sound}], sans
+\texttt{sorryAx}. Le corps de la pièce est
 recopié à l'octet de sa source de septembre et n'emploie aucun nom
 externe de lemme : sa mesure de dérive est de zéro nom sur zéro.
 
@@ -605,22 +629,22 @@ externe de lemme : sa mesure de dérive est de zéro nom sur zéro.
 \small
 \begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
 \toprule
-Déclaration & Bilan relevé au rapport gouvernant \\
+Déclaration & Bilan au retour de la forme jugée \\
 \midrule
 \lid{octave\_ratio} &
-définition ; bilan non reproduit au rapport, reste nommé R1 \\
+définition ; trio exact au retour jugé de la pièce \\
 \lid{fifth\_ratio} &
-définition ; bilan non reproduit au rapport, reste nommé R1 \\
+définition ; trio exact au retour jugé de la pièce \\
 \lid{fourth\_ratio} &
-définition ; bilan non reproduit au rapport, reste nommé R1 \\
+définition ; trio exact au retour jugé de la pièce \\
 \lid{tetraktys} &
-définition ; bilan non reproduit au rapport, reste nommé R1 \\
+définition ; trio exact au retour jugé de la pièce \\
 \lid{harmonic\_gauge\_sum} &
-définition ; bilan non reproduit au rapport, reste nommé R1 \\
+définition ; trio exact au retour jugé de la pièce \\
 \lid{pythagorean\_harmonics\_gauge\_equivalence} &
-théorème ; bilan non reproduit au rapport, reste nommé R1 \\
+théorème ; trio exact au retour jugé de la pièce \\
 \lid{gauge\_anchor\_from\_harmonics} &
-théorème ; bilan non reproduit au rapport, reste nommé R1 \\
+théorème ; trio exact au retour jugé de la pièce \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -629,22 +653,21 @@ Lecture de l'instrument Phi-Complexity sur la pièce : statut
 EN ÉVEIL, radiance $74{,}65$ sur $100$ ; la voix Lilith rend
 F1 DÉMONTRÉ sur ses sept fonctions.
 
-\subsection*{Restes nommés}
+\subsection*{Clôture des restes nommés}
 
-R1 : les sorties imprimées des bilans
-(\texttt{\#print axioms}) des sept déclarations de la pièce
-\lid{PythagoreanHarmonicsProbe.lean} ne sont pas reproduites dans
-son rapport gouvernant, qui consigne la pièce comme jamais
-compilée au bord de l'atelier et son premier jugement comme le
-build à l'oracle ; elles ne sont donc pas relevées ici.
-
-R2 : les sorties imprimées des bilans des formes v2 des pièces
-\lid{PlatoPythagorasConjectureProbe\_v2.lean} et
-\lid{TimaeusCosmologyProbe\_v2.lean} ne sont pas reproduites dans
-leurs rapports gouvernants, qui lisent les bilans aux retours des
-formes v1 et consignent les réparations ; la table relève ces
-bilans v1 en leurs formes et les sièges des réparations, sans
-compléter les bilans v2.
+Les retours de build jugés des trois pièces ont été retrouvés en
+leurs sièges nommés : les fichiers \lid{erreur\_plato\_v2.txt} et
+\lid{erreur\_timaeus\_v2.txt} au dossier des retours, et le
+fichier \lid{erreur\_pyth\_probe.txt} à l'intérieur de l'archive
+\lid{rapport-sonde.tar}. Les bilans y tiennent en entier, pour
+les quatre déclarations de la pièce
+\lid{PlatoPythagorasConjectureProbe\_v2.lean}, les six
+déclarations de la pièce \lid{TimaeusCosmologyProbe\_v2.lean} et
+les sept déclarations de la pièce
+\lid{PythagoreanHarmonicsProbe.lean}, chacun exactement au trio
+\{\lid{propext}, \lid{Classical.choice}, \lid{Quot.sound}\} et
+sans \texttt{sorryAx}. En conséquence, les restes R1 et R2
+tiennent clos, et aucun reste de bilan ne subsiste.
 
 \begin{thebibliography}{9}
 

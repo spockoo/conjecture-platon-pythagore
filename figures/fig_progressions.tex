@@ -1,0 +1,37 @@
+% Figure (e) : les deux progressions géométriques, leurs sommes, et Fibonacci.
+\begin{tikzpicture}[scale=1.0, font=\small]
+  % Barres des puissances de 2 : 1, 2, 4, 8 (échelle 0,26).
+  \fill[gray!25] (0,0) rectangle (0.6,0.26);
+  \fill[gray!25] (0.9,0) rectangle (1.5,0.52);
+  \fill[gray!25] (1.8,0) rectangle (2.4,1.04);
+  \fill[gray!25] (2.7,0) rectangle (3.3,2.08);
+  \draw (0,0) -- (3.6,0);
+  \node at (0.3,0.48) {$1$};
+  \node at (1.2,0.74) {$2$};
+  \node at (2.1,1.26) {$4$};
+  \node at (3.0,2.30) {$8$};
+  \node at (1.65,-0.45) {$1 + 2 + 4 + 8 = 15$};
+  \node at (1.65,-0.90) {série du Même};
+  % Barres des puissances de 3 : 1, 3, 9, 27 (échelle 0,077).
+  \fill[gray!45] (5.2,0) rectangle (5.8,0.077);
+  \fill[gray!45] (6.1,0) rectangle (6.7,0.231);
+  \fill[gray!45] (7.0,0) rectangle (7.6,0.693);
+  \fill[gray!45] (7.9,0) rectangle (8.5,2.079);
+  \draw (5.2,0) -- (8.8,0);
+  \node at (5.5,0.30) {$1$};
+  \node at (6.4,0.45) {$3$};
+  \node at (7.3,0.91) {$9$};
+  \node at (8.2,2.30) {$27$};
+  \node at (6.85,-0.45) {$1 + 3 + 9 + 27 = 40$};
+  \node at (6.85,-0.90) {série de l'Autre};
+  % Somme jointe.
+  \node at (4.4,-1.55) {$15 + 40 = 55$};
+  % Rangée de Fibonacci : F_1 à F_10, écrite en entier.
+  \foreach \v/\i in {1/0, 1/1, 2/2, 3/3, 5/4, 8/5, 13/6, 21/7, 34/8} {
+    \node[draw, minimum width=0.82cm, minimum height=0.6cm] at (0.45 + 0.9*\i, -2.6) {$\v$};
+  }
+  \node[draw, fill=gray!35, minimum width=0.82cm, minimum height=0.6cm] at (8.55,-2.6) {$55$};
+  \node at (0.45,-3.25) {$F_1$};
+  \node at (8.55,-3.25) {$F_{10}$};
+  \node at (4.5,-3.75) {la suite de Fibonacci, de $F_1$ à $F_{10} = 55$};
+\end{tikzpicture}

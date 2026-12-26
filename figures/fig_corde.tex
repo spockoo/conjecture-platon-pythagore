@@ -1,0 +1,31 @@
+% Figure (d) : la corde vibrante et ses rapports de longueur et de fréquence.
+\begin{tikzpicture}[scale=1.0, font=\small]
+  % Fondamentale : longueur 1, fréquence 1.
+  \draw[thick] (0,4.8) -- (6,4.8);
+  \draw[smooth] plot[domain=0:6, samples=80] (\x, {4.8 + 0.45*sin(30*\x)});
+  \fill (0,4.8) circle (0.06);
+  \fill (6,4.8) circle (0.06);
+  \node[right] at (6.3,4.8) {longueur $1$, fréquence $1$};
+  \node[right] at (6.3,4.42) {fondamentale};
+  % Octave : longueur 1/2, fréquence 2/1.
+  \draw[thick] (0,3.2) -- (3,3.2);
+  \draw[smooth] plot[domain=0:3, samples=60] (\x, {3.2 + 0.45*sin(60*\x)});
+  \fill (0,3.2) circle (0.06);
+  \fill (3,3.2) circle (0.06);
+  \node[right] at (6.3,3.2) {longueur $\frac{1}{2}$, fréquence $\frac{2}{1}$};
+  \node[right] at (6.3,2.82) {octave};
+  % Quinte : longueur 2/3, fréquence 3/2.
+  \draw[thick] (0,1.6) -- (4,1.6);
+  \draw[smooth] plot[domain=0:4, samples=70] (\x, {1.6 + 0.45*sin(45*\x)});
+  \fill (0,1.6) circle (0.06);
+  \fill (4,1.6) circle (0.06);
+  \node[right] at (6.3,1.6) {longueur $\frac{2}{3}$, fréquence $\frac{3}{2}$};
+  \node[right] at (6.3,1.22) {quinte};
+  % Quarte : longueur 3/4, fréquence 4/3.
+  \draw[thick] (0,0) -- (4.5,0);
+  \draw[smooth] plot[domain=0:4.5, samples=70] (\x, {0.45*sin(40*\x)});
+  \fill (0,0) circle (0.06);
+  \fill (4.5,0) circle (0.06);
+  \node[right] at (6.3,0) {longueur $\frac{3}{4}$, fréquence $\frac{4}{3}$};
+  \node[right] at (6.3,-0.38) {quarte};
+\end{tikzpicture}

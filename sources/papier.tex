@@ -1,0 +1,681 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{seqsplit}
+\usepackage{array}
+
+\newcommand{\lid}[1]{{\ttfamily\seqsplit{#1}}}
+\newcommand{\hash}[1]{{\ttfamily\seqsplit{#1}}}
+\newtheorem{definition}{Définition}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}{Proposition}
+
+\title{La conjecture Platon--Pythagore : l'invariant du triplet,
+la somme du Timée et le dixième nombre de Fibonacci}
+\author{Tomy Verreault\\[2pt]\small ORCID : 0009-0007-1990-5271}
+\date{26 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pour tous réels $a$, $b$, $c$ liés par la relation de Pythagore
+$a^2 + b^2 = c^2$, on forme l'invariant
+$I(a,b,c) = a^2 + b^2 - c^2$ et la somme du Timée
+$S = \sum_{n=0}^{3} \left(2^n + 3^n\right)$, somme des quatre premiers
+termes des deux séries du Même et de l'Autre par lesquelles Platon,
+aux sections 35b à 36b du \emph{Timée}, compose l'âme du monde.
+La conjecture de l'auteur, énoncée en septembre 2026, affirme que
+ces deux héritages antiques se rejoignent en un seul nombre :
+$I(a,b,c) + S = F_{10}$, où $F_{10} = 55$ est le dixième nombre de
+Fibonacci. Le présent papier énonce la conjecture, la démontre en
+ses quatre pas, et la porte en entier : le côté pythagoricien de
+l'invariant et de ses harmoniques, le côté platonicien des deux
+séries et de leur torsion, le théorème d'unification, et la lecture
+physique et géométrique de l'ensemble. Chaque fait énoncé est
+formalisé en Lean~4 sur Mathlib et consigné en fin de papier, pièce
+par pièce, déclaration par déclaration.
+\end{abstract}
+
+\section{Introduction}
+
+Deux textes antiques portent, chacun en sa forme, une arithmétique
+complète en quatre termes.
+
+Le premier est pythagoricien. La tradition de Pythagore tient le
+triangle rectangle pour la figure où le nombre devient géométrie :
+si les côtés de l'angle droit portent les longueurs $a$ et $b$ et
+l'hypoténuse la longueur $c$, alors $a^2 + b^2 = c^2$. La même
+tradition lit les consonances musicales comme des rapports de
+nombres entiers : l'octave vaut $\frac{2}{1}$, la quinte
+$\frac{3}{2}$, la quarte $\frac{4}{3}$, et la tétraktys dispose les
+quatre premiers entiers en triangle, $1$, $2$, $3$ et $4$, dont la
+somme vaut $10$.
+
+Le second est platonicien. Aux sections 35b à 36b du \emph{Timée},
+Platon compose l'âme du monde à partir de trois genres mélangés :
+le Même, l'Autre et l'Être. Le démiurge prélève sur la portion
+première, posée $1$, des portions qui croissent selon deux
+progressions géométriques : la progression double $1$, $2$, $4$,
+$8$, rangée du côté du Même, et la progression triple $1$, $3$,
+$9$, $27$, rangée du côté de l'Autre. Disposées en deux branches
+issues du $1$ commun, ces sept portions dessinent la figure que la
+tradition nomme le lambda de Platon.
+
+La conjecture du présent papier tient les deux héritages en une
+seule identité. Du côté pythagoricien, on ne retient de la relation
+$a^2 + b^2 = c^2$ que son défaut exact, l'invariant
+$I(a,b,c) = a^2 + b^2 - c^2$, qui s'annule précisément sur les
+triplets pythagoriciens. Du côté platonicien, on somme les quatre
+premiers termes des deux séries du lambda, rang par rang :
+$S = \sum_{n=0}^{3} \left(2^n + 3^n\right)$. La conjecture affirme
+que la somme des deux parts tombe sur un nombre de Fibonacci, et
+précisément sur le dixième :
+\begin{equation}
+I(a,b,c) + S = F_{10} = 55.
+\end{equation}
+L'identité est démontrée au théorème~\ref{thm:unification}. Les
+sections qui suivent portent chaque part en sa forme complète :
+l'invariant et le triplet $3$--$4$--$5$ à la
+section~\ref{sec:pythagore}, les deux séries et le tors de l'âme à
+la section~\ref{sec:platon}, les harmoniques et la tétraktys à la
+section~\ref{sec:harmoniques}, puis la lecture physique et
+géométrique à la section~\ref{sec:lecture}. La table de
+consignation finale relève les trois pièces Lean~4 qui portent les
+faits, leurs déclarations et leurs bilans.
+
+\section{Le côté pythagoricien : l'invariant du triplet}
+\label{sec:pythagore}
+
+\begin{definition}
+Pour tous réels $a$, $b$, $c$, l'\emph{invariant pythagoricien} du
+triplet est le réel
+\begin{equation}
+I(a,b,c) = a^2 + b^2 - c^2.
+\end{equation}
+En Lean, la définition porte le nom
+\lid{pythagorean\_triple\_invariant} et le corps
+$a^2 + b^2 - c^2$ en ses trois variables réelles.
+\end{definition}
+
+L'invariant mesure le défaut exact de la relation de Pythagore :
+il est positif, négatif ou nul selon que la somme $a^2 + b^2$
+dépasse $c^2$, lui est inférieure, ou lui est égale. Son annulation
+est la relation elle-même, lue comme un fait et non comme une
+hypothèse de forme.
+
+\begin{proposition}
+Si $a^2 + b^2 = c^2$, alors $I(a,b,c) = 0$.
+\end{proposition}
+
+\begin{proof}
+Par définition, $I(a,b,c) = a^2 + b^2 - c^2$. L'hypothèse donne
+$a^2 + b^2 - c^2 = c^2 - c^2 = 0$. En Lean, le pas se ferme par le
+dépliage de la définition suivi de l'arithmétique linéaire
+(\texttt{linarith}).
+\end{proof}
+
+L'exemple gouvernant est le triplet $3$--$4$--$5$, calculé en
+entier :
+\begin{equation}
+I(3,4,5) = 3^2 + 4^2 - 5^2 = 9 + 16 - 25 = 25 - 25 = 0.
+\end{equation}
+La figure~\ref{fig:triangle} construit les carrés sur les trois
+côtés du triangle rectangle de côtés $3$, $4$ et $5$ : les aires
+$9$, $16$ et $25$ y portent la relation sous sa forme géométrique,
+$9 + 16 = 25$.
+
+\begin{figure}[htbp]
+\centering
+\input{../figures/fig_triangle}
+\caption{Le triangle rectangle $3$--$4$--$5$ et les carrés
+construits sur ses trois côtés. L'aire du carré de l'hypoténuse,
+$25$, est la somme des aires $9$ et $16$ des carrés des côtés de
+l'angle droit : $3^2 + 4^2 = 5^2$, et l'invariant s'annule,
+$I(3,4,5) = 9 + 16 - 25 = 0$.}
+\label{fig:triangle}
+\end{figure}
+
+\section{Le côté platonicien : les deux séries du Timée}
+\label{sec:platon}
+
+Aux sections 35b à 36b du \emph{Timée}, le démiurge compose l'âme
+du monde en prélevant sur la portion première des portions
+ordonnées : après le $1$, il prend le double, puis le triple, puis
+le quadruple, puis le nonuple, puis l'octuple, puis la portion de
+$27$. Rangées en deux branches, ces portions forment le lambda de
+la figure~\ref{fig:lambda} : la branche du Même porte les
+puissances de $2$ et la branche de l'Autre les puissances de $3$.
+
+\begin{definition}
+Pour tout entier naturel $n$, la \emph{série du Même} et la
+\emph{série de l'Autre} sont les réels
+\begin{equation}
+M(n) = 2^n,
+\qquad
+A(n) = 3^n.
+\end{equation}
+Le \emph{tors de l'âme du monde} au rang $n$ est leur somme
+$T(n) = M(n) + A(n) = 2^n + 3^n$, et le \emph{total de l'âme} est
+la somme des quatre premiers rangs,
+$\sum_{n=0}^{3} T(n)$. En Lean, les définitions portent les noms
+\lid{same\_series}, \lid{other\_series},
+\lid{timaeus\_soul\_torsion} et \lid{timaeus\_soul\_total} ; la
+pièce de la conjecture pose la même somme sous le nom
+\lid{timaeus\_series} et le total sous le nom
+\lid{timaeus\_total\_sum}.
+\end{definition}
+
+Les termes s'écrivent en entier, rang par rang :
+
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+rang $n$ & $M(n) = 2^n$ & $A(n) = 3^n$ & $T(n) = 2^n + 3^n$ \\
+\midrule
+$0$ & $1$ & $1$ & $2$ \\
+$1$ & $2$ & $3$ & $5$ \\
+$2$ & $4$ & $9$ & $13$ \\
+$3$ & $8$ & $27$ & $35$ \\
+\midrule
+sommes & $15$ & $40$ & $55$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Chaque somme se calcule en ses termes écrits :
+\begin{align}
+\sum_{n=0}^{3} 2^n &= 1 + 2 + 4 + 8 = 15,\\
+\sum_{n=0}^{3} 3^n &= 1 + 3 + 9 + 27 = 40,\\
+\sum_{n=0}^{3} \left(2^n + 3^n\right) &= 2 + 5 + 13 + 35 = 55.
+\end{align}
+La figure~\ref{fig:progressions} porte les deux progressions en
+barres, leurs sommes partielles $15$ et $40$, et leur jonction en
+$55$.
+
+\begin{figure}[htbp]
+\centering
+\input{../figures/fig_lambda}
+\caption{Le diagramme lambda de Platon. Les deux branches
+descendent du $1$ commun : à gauche la branche du Même, puissances
+de $2$, dont la somme vaut $15$ ; à droite la branche de l'Autre,
+puissances de $3$, dont la somme vaut $40$.}
+\label{fig:lambda}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{../figures/fig_progressions}
+\caption{Les deux progressions géométriques du Timée en barres :
+$1$, $2$, $4$, $8$ de somme $15$, et $1$, $3$, $9$, $27$ de somme
+$40$. Leur jonction vaut $15 + 40 = 55$, et la rangée inférieure
+écrit la suite de Fibonacci en entier, de $F_1 = 1$ à
+$F_{10} = 55$.}
+\label{fig:progressions}
+\end{figure}
+
+La pièce du Timée juge les deux faits de la section en leurs
+théorèmes propres.
+
+\begin{theoreme}[Décomposition des deux séries]
+\label{thm:decomposition}
+La somme de la série du Même sur les quatre premiers rangs vaut
+$15$, et la somme de la série de l'Autre vaut $40$ :
+\begin{equation}
+\sum_{n=0}^{3} 2^n = 15
+\qquad\text{et}\qquad
+\sum_{n=0}^{3} 3^n = 40.
+\end{equation}
+En Lean : \lid{timaeus\_dual\_series\_decomposition}.
+\end{theoreme}
+
+\begin{proof}
+Chaque somme se déplie par quatre applications du pas de
+récurrence des sommes sur les intervalles
+(\texttt{Finset.sum\_range\_succ}) jusqu'à la somme vide
+(\texttt{Finset.sum\_range\_zero}), puis se calcule par
+\texttt{norm\_num} : $1 + 2 + 4 + 8 = 15$ d'un côté, et
+$1 + 3 + 9 + 27 = 40$ de l'autre. La conjonction des deux faits
+forme l'énoncé.
+\end{proof}
+
+\begin{theoreme}[Équivalence de Fibonacci du total de l'âme]
+\label{thm:equivalence}
+Le total de l'âme du monde vaut le dixième nombre de Fibonacci :
+\begin{equation}
+\sum_{n=0}^{3} \left(2^n + 3^n\right) = F_{10}.
+\end{equation}
+En Lean : \lid{timaeus\_soul\_fibonacci\_equivalence}.
+\end{theoreme}
+
+\begin{proof}
+Le total se déplie en $2 + 5 + 13 + 35$ par la même chaîne de
+réécritures. Le fait $F_{10} = 55$ tient par calcul définitionnel
+(\texttt{rfl}) sur les entiers, transporté aux réels par
+congruence ; la somme dépliée et le nombre $55$ se rejoignent alors
+par \texttt{norm\_num}.
+\end{proof}
+
+\section{Le théorème d'unification}
+\label{sec:unification}
+
+\begin{theoreme}[Unification Platon--Pythagore]
+\label{thm:unification}
+Pour tous réels $a$, $b$, $c$ tels que $a^2 + b^2 = c^2$,
+\begin{equation}
+I(a,b,c) + \sum_{n=0}^{3} \left(2^n + 3^n\right) = F_{10}.
+\end{equation}
+En Lean, l'énoncé porte le nom
+\lid{plato\_pythagoras\_unification\_theorem} et la forme
+entière : pour tous réels $a$, $b$, $c$ sous l'hypothèse
+$a^2 + b^2 = c^2$, la somme
+\lid{pythagorean\_triple\_invariant}~$a$~$b$~$c$ $+$
+\lid{timaeus\_total\_sum} égale le réel porté par
+$(\mathtt{Nat.fib}~10 : \mathbb{R})$.
+\end{theoreme}
+
+\begin{proof}
+La démonstration procède en quatre pas, en la forme exacte de la
+pièce.
+
+\emph{Pas 1 : l'invariant s'annule.} Sous l'hypothèse
+$a^2 + b^2 = c^2$, le dépliage de la définition donne
+$I(a,b,c) = a^2 + b^2 - c^2 = 0$, fermé par \texttt{linarith}.
+
+\emph{Pas 2 : la somme du Timée vaut $55$.} La somme sur les quatre
+rangs se déplie par les pas
+\texttt{Finset.sum\_range\_succ} et
+\texttt{Finset.sum\_range\_zero}, puis \texttt{norm\_num} calcule
+en entier :
+\begin{equation}
+(1 + 2 + 4 + 8) + (1 + 3 + 9 + 27) = 15 + 40 = 55.
+\end{equation}
+
+\emph{Pas 3 : le dixième nombre de Fibonacci vaut $55$.} Le fait
+$\mathtt{Nat.fib}~10 = 55$ tient par calcul définitionnel
+(\texttt{rfl}) sur les entiers ; la congruence du plongement des
+entiers dans les réels le transporte en
+$(\mathtt{Nat.fib}~10 : \mathbb{R}) = 55$.
+
+\emph{Pas 4 : l'assemblage.} Les trois faits se composent par
+arithmétique linéaire (\texttt{linarith}) :
+$I(a,b,c) + S = 0 + 55 = 55 = F_{10}$.
+\end{proof}
+
+Le théorème d'unification consomme les deux parts en leurs formes
+propres : le côté pythagoricien n'y entre que par l'annulation de
+l'invariant, et le côté platonicien que par la valeur de sa somme.
+Les deux théorèmes du Timée, à la section~\ref{sec:platon},
+portent la même somme en ses deux lectures : décomposée en $15$
+et $40$, et jointe en $F_{10}$. Aucun des trois énoncés ne tient
+lieu des autres ; chacun est jugé en sa pièce.
+
+\section{Les harmoniques pythagoriciennes}
+\label{sec:harmoniques}
+
+La même tradition qui pose le triangle rectangle pose les
+consonances de la corde. Une corde tendue, partagée en ses
+fractions simples, rend les sons que l'oreille tient pour
+consonants, et les rapports de fréquence correspondants sont les
+trois premiers rapports superparticuliers.
+
+\begin{definition}
+Les trois rapports harmoniques fondamentaux sont
+\begin{equation}
+\text{octave} = \frac{2}{1},
+\qquad
+\text{quinte} = \frac{3}{2},
+\qquad
+\text{quarte} = \frac{4}{3},
+\end{equation}
+et la \emph{somme harmonique} est leur somme
+$H = \frac{2}{1} + \frac{3}{2} + \frac{4}{3}$. La
+\emph{tétraktys} est le nombre $1 + 2 + 3 + 4$. En Lean, les
+définitions portent les noms \lid{octave\_ratio},
+\lid{fifth\_ratio}, \lid{fourth\_ratio}, \lid{tetraktys} et
+\lid{harmonic\_gauge\_sum}.
+\end{definition}
+
+La tétraktys se dispose en triangle, quatre rangées de $1$, $2$,
+$3$ et $4$ points (figure~\ref{fig:tetraktys}), et sa somme se
+calcule en entier :
+\begin{equation}
+1 + 2 + 3 + 4 = 10.
+\end{equation}
+Les quatre entiers de la tétraktys sont aussi les numérateurs et
+les dénominateurs des trois rapports : $2$ sur $1$ pour l'octave,
+$3$ sur $2$ pour la quinte, $4$ sur $3$ pour la quarte.
+
+\begin{figure}[htbp]
+\centering
+\input{../figures/fig_tetraktys}
+\caption{La tétraktys pythagoricienne : quatre rangées de $1$,
+$2$, $3$ et $4$ points disposées en triangle, dix points en
+entier.}
+\label{fig:tetraktys}
+\end{figure}
+
+\begin{theoreme}[Équivalence harmonique]
+\label{thm:harmonique}
+La somme harmonique vaut $\frac{29}{6}$ :
+\begin{equation}
+\frac{2}{1} + \frac{3}{2} + \frac{4}{3} = \frac{29}{6}.
+\end{equation}
+En Lean : \lid{pythagorean\_harmonics\_gauge\_equivalence}.
+\end{theoreme}
+
+\begin{proof}
+Au dénominateur commun $6$, le calcul est exact et entier :
+\begin{equation}
+\frac{2}{1} + \frac{3}{2} + \frac{4}{3}
+= \frac{12}{6} + \frac{9}{6} + \frac{8}{6}
+= \frac{12 + 9 + 8}{6}
+= \frac{29}{6}.
+\end{equation}
+En Lean, le dépliage des trois définitions suivi de
+\texttt{norm\_num} ferme le pas.
+\end{proof}
+
+\begin{theoreme}[Ancrage par les harmoniques]
+\label{thm:ancrage}
+Si la loi du $12$ vaut $\frac{137}{12}$, alors
+\begin{equation}
+\frac{137}{12} - \frac{H}{2} = \frac{108}{12}.
+\end{equation}
+En Lean : \lid{gauge\_anchor\_from\_harmonics}, énoncé pour toute
+valeur de la loi sous l'hypothèse qu'elle égale $\frac{137}{12}$.
+\end{theoreme}
+
+\begin{proof}
+Par le théorème~\ref{thm:harmonique}, $H = \frac{29}{6}$, donc
+$\frac{H}{2} = \frac{29}{12}$, et le calcul est entier :
+\begin{equation}
+\frac{137}{12} - \frac{29}{12} = \frac{137 - 29}{12}
+= \frac{108}{12} = 9.
+\end{equation}
+En Lean, la réécriture des deux valeurs suivie de
+\texttt{norm\_num} ferme le pas.
+\end{proof}
+
+\section{Lecture physique et géométrique}
+\label{sec:lecture}
+
+\subsection{La corde vibrante}
+
+La physique des rapports harmoniques est celle de la corde
+tendue. À tension et masse linéique fixées, la fréquence du son
+fondamental d'une corde est inversement proportionnelle à sa
+longueur : partager la corde, c'est multiplier la fréquence par le
+rapport inverse du partage. La corde entière rend la fondamentale,
+de fréquence prise pour unité. Sa moitié rend le son de fréquence
+double, l'octave $\frac{2}{1}$. Ses deux tiers rendent la quinte
+$\frac{3}{2}$, et ses trois quarts la quarte $\frac{4}{3}$. La
+figure~\ref{fig:corde} dispose les quatre longueurs et les quatre
+fréquences en regard.
+
+\begin{figure}[htbp]
+\centering
+\input{../figures/fig_corde}
+\caption{La corde vibrante et ses partages. Chaque longueur est
+tracée à l'échelle de la corde entière, prise pour unité : la
+longueur $1$ rend la fondamentale, la longueur $\frac{1}{2}$
+l'octave de rapport $\frac{2}{1}$, la longueur $\frac{2}{3}$ la
+quinte de rapport $\frac{3}{2}$, la longueur $\frac{3}{4}$ la
+quarte de rapport $\frac{4}{3}$.}
+\label{fig:corde}
+\end{figure}
+
+La corde entière porte en outre ses harmoniques propres : ses
+modes de vibration ont pour fréquences les multiples entiers de la
+fondamentale, $1$, $2$, $3$, $4$ aux quatre premiers rangs. Ces
+quatre entiers sont ceux de la tétraktys, et leurs rapports deux à
+deux redonnent les consonances : $\frac{2}{1}$ entre le deuxième
+mode et le premier, $\frac{3}{2}$ entre le troisième et le
+deuxième, $\frac{4}{3}$ entre le quatrième et le troisième. La
+géométrie de la tétraktys et la physique de la corde portent donc
+les mêmes quatre nombres, en triangle d'un côté et en spectre de
+l'autre.
+
+\subsection{Géométrie du triangle et de la tétraktys}
+
+La lecture géométrique tient en deux figures. Au triangle
+rectangle, la relation de Pythagore est une égalité d'aires : le
+carré construit sur l'hypoténuse couvre exactement les carrés des
+deux autres côtés, et la figure~\ref{fig:triangle} le montre sur
+le triplet $3$--$4$--$5$, où $25 = 9 + 16$. L'invariant
+$I(a,b,c)$ est la forme algébrique de ce défaut d'aire : il compte,
+en unités d'aire, l'écart entre le carré de l'hypoténuse et la
+somme des carrés des côtés, et son annulation est l'égalité des
+aires elle-même.
+
+À la tétraktys, la géométrie est celle du point, de la ligne, du
+triangle et du solide, que la tradition associe aux quatre rangées
+: un point au premier rang, deux points qui font le segment au
+deuxième, trois points qui font le triangle au troisième, quatre
+points qui font le tétraèdre au quatrième. Le compte des points,
+$1 + 2 + 3 + 4 = 10$, est le premier nombre triangulaire de rang
+$4$ de la figure~\ref{fig:tetraktys}.
+
+\subsection{La place du nombre $55$ et du rang $10$}
+
+Le nombre où les deux héritages se rejoignent porte trois lectures
+exactes. Il est d'abord le dixième nombre de Fibonacci : la suite,
+écrite en entier,
+\begin{equation}
+F_1 = 1,\ F_2 = 1,\ F_3 = 2,\ F_4 = 3,\ F_5 = 5,\ F_6 = 8,\
+F_7 = 13,\ F_8 = 21,\ F_9 = 34,\ F_{10} = 55,
+\end{equation}
+atteint $55$ à son dixième rang. Il est ensuite le dixième nombre
+triangulaire : la somme des dix premiers entiers, écrite en
+entier,
+\begin{equation}
+1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55,
+\end{equation}
+prolonge la somme de la tétraktys, $1 + 2 + 3 + 4 = 10$, jusqu'au
+rang que la tétraktys elle-même totalise. Il est enfin la somme
+des deux branches du lambda, $15 + 40$, et la somme des quatre
+termes du tors de l'âme, $2 + 5 + 13 + 35$. Le rang $10$ est ainsi
+porté des deux côtés : par la tétraktys, dont il est la somme, et
+par la suite de Fibonacci, dont il est le rang du nombre $55$.
+
+\section{Conclusion}
+
+La conjecture tient en une identité, et l'identité tient en
+quatre pas. L'invariant pythagoricien s'annule sur tout triplet ;
+la somme du Timée, décomposée en $15$ et $40$ ou jointe en ses
+quatre termes $2$, $5$, $13$ et $35$, vaut $55$ ; le dixième
+nombre de Fibonacci vaut $55$ par calcul ; l'assemblage est alors
+une addition, $0 + 55$. Autour de ce centre, les harmoniques
+portent leur propre exactitude : la somme des trois rapports vaut
+$\frac{29}{6}$ en calcul entier, et l'ancrage de la loi du $12$
+vaut $\frac{108}{12}$. Les figures portent la même matière en
+géométrie et en physique : les carrés du triangle $3$--$4$--$5$,
+le triangle de la tétraktys, les deux branches du lambda, les
+partages de la corde et les deux progressions en barres. Rien de
+l'identité n'est approché : chaque nombre du papier est un nombre
+calculé, et chaque fait est porté par une déclaration formelle
+consignée à la section suivante.
+
+\section{Table de consignation}
+\label{sec:consignation}
+
+Les faits du présent papier sont formalisés en Lean~4 sur
+Mathlib, à la révision épinglée
+\hash{a45ae63747140c1b2cbad9d46f518015c047047a} (v4.7.0), en
+trois pièces du corpus QuasiMath. La table relève, pour chaque
+pièce, ses déclarations et le bilan de chacune en la forme
+imprimée lue au rapport gouvernant de la pièce. Les bilans des
+retours des formes v1 y sont lus en leurs termes ; les réparations
+des formes v2 y sont relevées siège par siège. Tout bilan que le
+rapport gouvernant ne reproduit pas est porté en reste nommé à la
+fin de la section, jamais complété.
+
+\subsection*{Pièce 1 : la conjecture}
+
+\lid{PlatoPythagorasConjectureProbe\_v2.lean}, au dossier
+\texttt{quasimath\_codes} de l'atelier : $60$ lignes, $2\,263$
+octets, MD5 \hash{678c979957bc28974b21887331fff231}. Au retour de
+la forme v1, lu au rapport gouvernant, les bilans non contaminés
+sortent au trio exact [\lid{propext}, \lid{Classical.choice},
+\lid{Quot.sound}] ; la réparation v2 tient en un jeton, à la
+ligne $27$, où la somme bornée prend l'orthographe
+\texttt{in} seule élaborable à la révision épinglée.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
+\toprule
+Déclaration & Bilan relevé au rapport gouvernant \\
+\midrule
+\lid{pythagorean\_triple\_invariant} &
+définition ; trio exact au retour de la v1 \\
+\lid{timaeus\_series} &
+définition ; trio exact au retour de la v1 \\
+\lid{timaeus\_total\_sum} &
+définition ; \texttt{sorryAx} au retour de la v1, la définition
+morte contaminant ses consommateurs ; siège de la réparation v2 \\
+\lid{plato\_pythagoras\_unification\_theorem} &
+théorème ; \texttt{sorryAx} au retour de la v1, par la définition
+morte en amont \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lecture de l'instrument Phi-Complexity sur la pièce : statut
+EN ÉVEIL, radiance $76{,}43$ sur $100$ ; la voix Lilith rend
+F1 CONDITIONNEL sur ses quatre fonctions, la batterie signalant sa
+puissance faible à $n = 4$.
+
+\subsection*{Pièce 2 : le Timée}
+
+\lid{TimaeusCosmologyProbe\_v2.lean}, au même dossier : $69$
+lignes, $2\,632$ octets, MD5
+\hash{4ff0aa9b73ca95c93b3dbbfce7018e57}. La réparation v2 tient en
+trois jetons de la même classe, aux lignes $30$, $45$ et $46$, un
+par somme bornée.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
+\toprule
+Déclaration & Bilan relevé au rapport gouvernant \\
+\midrule
+\lid{same\_series} &
+définition ; trio exact au retour de la v1 \\
+\lid{other\_series} &
+définition ; trio exact au retour de la v1 \\
+\lid{timaeus\_soul\_torsion} &
+définition ; trio exact au retour de la v1 \\
+\lid{timaeus\_soul\_total} &
+définition ; \texttt{sorryAx} au retour de la v1 ; siège de la
+réparation v2, ligne $30$ \\
+\lid{timaeus\_soul\_fibonacci\_equivalence} &
+théorème ; \texttt{sorryAx} au retour de la v1, par la somme morte
+en amont \\
+\lid{timaeus\_dual\_series\_decomposition} &
+théorème ; bilan réduit à [\lid{sorryAx}] au retour de la v1,
+son énoncé portant deux des sommes mortes ; sièges des réparations
+v2, lignes $45$ et $46$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lecture de l'instrument Phi-Complexity sur la pièce : statut
+EN ÉVEIL, radiance $81{,}79$ sur $100$ ; la voix Lilith rend
+F1 DÉMONTRÉ sur ses six fonctions.
+
+\subsection*{Pièce 3 : les harmoniques}
+
+\lid{PythagoreanHarmonicsProbe.lean}, au même dossier : $61$
+lignes, $2\,092$ octets, MD5
+\hash{9ec13268ca67ead9abec0fe27730b701}. Le corps de la pièce est
+recopié à l'octet de sa source de septembre et n'emploie aucun nom
+externe de lemme : sa mesure de dérive est de zéro nom sur zéro.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm} p{9.4cm}@{}}
+\toprule
+Déclaration & Bilan relevé au rapport gouvernant \\
+\midrule
+\lid{octave\_ratio} &
+définition ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{fifth\_ratio} &
+définition ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{fourth\_ratio} &
+définition ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{tetraktys} &
+définition ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{harmonic\_gauge\_sum} &
+définition ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{pythagorean\_harmonics\_gauge\_equivalence} &
+théorème ; bilan non reproduit au rapport, reste nommé R1 \\
+\lid{gauge\_anchor\_from\_harmonics} &
+théorème ; bilan non reproduit au rapport, reste nommé R1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lecture de l'instrument Phi-Complexity sur la pièce : statut
+EN ÉVEIL, radiance $74{,}65$ sur $100$ ; la voix Lilith rend
+F1 DÉMONTRÉ sur ses sept fonctions.
+
+\subsection*{Restes nommés}
+
+R1 : les sorties imprimées des bilans
+(\texttt{\#print axioms}) des sept déclarations de la pièce
+\lid{PythagoreanHarmonicsProbe.lean} ne sont pas reproduites dans
+son rapport gouvernant, qui consigne la pièce comme jamais
+compilée au bord de l'atelier et son premier jugement comme le
+build à l'oracle ; elles ne sont donc pas relevées ici.
+
+R2 : les sorties imprimées des bilans des formes v2 des pièces
+\lid{PlatoPythagorasConjectureProbe\_v2.lean} et
+\lid{TimaeusCosmologyProbe\_v2.lean} ne sont pas reproduites dans
+leurs rapports gouvernants, qui lisent les bilans aux retours des
+formes v1 et consignent les réparations ; la table relève ces
+bilans v1 en leurs formes et les sièges des réparations, sans
+compléter les bilans v2.
+
+\begin{thebibliography}{9}
+
+\bibitem{platon}
+Platon, \emph{Timée}, sections 35b à 36b : la composition de l'âme
+du monde, le mélange du Même, de l'Autre et de l'Être, et les
+portions du lambda.
+
+\bibitem{mathlib}
+The Mathlib Community, \emph{Mathlib}, bibliothèque mathématique
+de Lean~4, révision épinglée
+\hash{a45ae63747140c1b2cbad9d46f518015c047047a} (v4.7.0).
+
+\bibitem{piece-conjecture}
+Tomy Verreault, \lid{PlatoPythagorasConjectureProbe\_v2.lean},
+pièce Lean~4 du corpus QuasiMath, dossier
+\texttt{quasimath\_codes} de l'atelier, $60$ lignes, MD5
+\hash{678c979957bc28974b21887331fff231}, 2026.
+
+\bibitem{piece-timee}
+Tomy Verreault, \lid{TimaeusCosmologyProbe\_v2.lean}, pièce Lean~4
+du corpus QuasiMath, dossier \texttt{quasimath\_codes} de
+l'atelier, $69$ lignes, MD5
+\hash{4ff0aa9b73ca95c93b3dbbfce7018e57}, 2026.
+
+\bibitem{piece-harmoniques}
+Tomy Verreault, \lid{PythagoreanHarmonicsProbe.lean}, pièce Lean~4
+du corpus QuasiMath, dossier \texttt{quasimath\_codes} de
+l'atelier, $61$ lignes, MD5
+\hash{9ec13268ca67ead9abec0fe27730b701}, 2026.
+
+\end{thebibliography}
+
+\end{document}
